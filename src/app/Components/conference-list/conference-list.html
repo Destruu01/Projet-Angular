@@ -17,17 +17,31 @@
   } @else {
     <div class="confs-grid">
       @for (c of filteredConferences(); track c.id) {
-        <article class="conf-card">
+        @let left = c.maxParticipants - c.nbParticipants;
+        <article class="conf-card"
+                 tabindex="0"
+                 [class.selected]="selected()?.id === c.id"
+                 (click)="select(c)"
+                 (keydown.enter)="select(c)">
           <h3 class="conf-name">{{ c.title | uppercase }}</h3>
           <p><b>Date :</b> {{ c.date | date: 'dd/MM/yyyy' }}</p>
           <p><b>Lieu :</b> {{ c.place }}</p>
-          @let left = c.maxParticipants - c.nbParticipants;
           <p><b>Places restantes :</b> {{ left }}</p>
-          <button class="btn" [class]="buttonColor(left)" [disabled]="left === 0" (click)="register(c.id)">
+          <button class="btn"
+                  [class.green]="left >= 10"
+                  [class.orange]="left > 0 && left < 10"
+                  [class.red]="left === 0"
+                  [disabled]="left === 0"
+                  (click)="register(c.id); $event.stopPropagation()"
+                  (keydown.enter)="$event.stopPropagation()">
             S'inscrire
           </button>
         </article>
       }
     </div>
+  }
+
+  @if (selected(); as conf) {
+    <app-conference-details [conference]="conf" (registered)="register($event)" />
   }
 </section>

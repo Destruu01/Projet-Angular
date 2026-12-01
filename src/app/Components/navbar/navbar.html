@@ -1,6 +1,8 @@
 <nav class="navbar">
-  @for (elt of links();
-  track elt.name){
-    <a>{{elt.name}}</a>
+
+ @for (item of links(); track item.name) {
+    <a [routerLink]="item.path">{{ item.name }}</a>
   }
+ 
+
 </nav>
